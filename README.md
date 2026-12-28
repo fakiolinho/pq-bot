@@ -78,6 +78,8 @@ Upgrade mode updates Dockerfile and Compose image tags plus supported manifest c
 
 It chooses the lowest ready supported target above the current version. Each product declares its `line_depth` in the index (1 for major-only lines such as nginx 1.x, 2 for major.minor lines such as Python 3.8.x, Go 1.23.x, Alpine 3.21.x, Ruby 3.1.x, Erlang 27.x and PHP 8.4.x). If only a different line is ready, it opens an issue titled `No PQ ready release in the 3.8.x line` (or `N.x` for depth 1) instead of a PR. Databases and brokers never receive automatic major upgrade PRs.
 
+For upgrade mode to open pull requests with the workflow `GITHUB_TOKEN`, enable **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests** in the caller repository. Without it the bot can push the branch and open issues, but `gh pr create` is refused. Alternatively pass a GitHub App token.
+
 Each PR includes the change type, deciding component from the index, the before and after evidence, and this warning:
 
 > Read the upstream release notes before merging. The index measures key exchange only and has not tested your application against this version.
