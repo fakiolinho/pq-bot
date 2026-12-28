@@ -76,7 +76,7 @@ jobs:
 
 Upgrade mode updates Dockerfile and Compose image tags plus supported manifest constraints where the version constraint is safe to change. It skips digest-pinned lines, unmeasured versions, `PQ ready after configuration` lines, end-of-life targets from the index EOL data, and ambiguous or mismatched image variants.
 
-It chooses the lowest ready supported target above the current version. If only a different major line is ready, it opens an issue titled `No PQ ready release in the N.x line` instead of a PR. Databases and brokers never receive automatic major upgrade PRs.
+It chooses the lowest ready supported target above the current version. Each product declares its `line_depth` in the index (1 for major-only lines such as nginx 1.x, 2 for major.minor lines such as Python 3.8.x, Go 1.23.x, Alpine 3.21.x, Ruby 3.1.x, Erlang 27.x and PHP 8.4.x). If only a different line is ready, it opens an issue titled `No PQ ready release in the 3.8.x line` (or `N.x` for depth 1) instead of a PR. Databases and brokers never receive automatic major upgrade PRs.
 
 Each PR includes the change type, deciding component from the index, the before and after evidence, and this warning:
 

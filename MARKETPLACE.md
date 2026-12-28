@@ -24,7 +24,7 @@ PQ Doctor Bot checks Dockerfiles, Compose files, image lists, lockfiles and lang
 
 Comment mode posts one sticky pull request comment showing the file and line, artifact and version, before and after verdicts, negotiated key exchange, and evidence links. It needs only `contents: read` and `pull-requests: write`.
 
-Upgrade mode runs on a schedule or manually from the default branch. It opens a PR when a newer same-major release is measured PQ ready by default, or an issue titled `No PQ ready release in the N.x line` when only a major upgrade is measured ready. It skips digest-pinned images, unmeasured versions, end-of-life targets, configuration-only ready lines and ambiguous variants. Databases and brokers never receive automatic major upgrade PRs. The bot never auto-merges.
+Upgrade mode runs on a schedule or manually from the default branch. It opens a PR when a newer release in the same product line is measured PQ ready by default, or an issue titled `No PQ ready release in the 3.8.x line` (or `N.x` for depth 1) when only a different line is measured ready. Each product declares its `line_depth` in the index: 1 for major-only lines such as nginx 1.x, 2 for major.minor lines such as Python 3.8.x, Go 1.23.x, Alpine 3.21.x, Ruby 3.1.x, Erlang 27.x and PHP 8.4.x. It skips digest-pinned images, unmeasured versions, end-of-life targets, configuration-only ready lines and ambiguous variants. Databases and brokers never receive automatic major upgrade PRs. The bot never auto-merges.
 
 Each upgrade PR includes the change type, the deciding component from the index, the before and after evidence, and a warning to read the upstream release notes before merging. The index measures key exchange only and has not tested the caller's application.
 
